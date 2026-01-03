@@ -1,8 +1,13 @@
-echo "# kali-secure-tools" >> README.md 
-git init 
-git add README.md 
-git commit -m "first commit" 
-git branch -M main 
-git remote add origin https://github.com/reyzcy/kali-secure-tools.git
- git push -u origin main# kali-secure-tools
-Owner
+# kali-secure-tools
+
+This repository provides tools and workflows aimed at enhancing security operations and development.
+
+## Contents
+- Contribution guidelines
+- Security policy
+- Code of conduct
+- CI/CD workflows
+
+---
+
+Feel free to contribute following the guidelines described in `CONTRIBUTING.md`.

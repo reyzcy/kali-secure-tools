@@ -1,0 +1,22 @@
+name: Sign and Publish
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sign artifacts (placeholder)
+        run: echo "Signing step goes here."
+  publish:
+    runs-on: ubuntu-latest
+    needs: sign
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish artifacts (placeholder)
+        run: echo "Publishing step goes here."
