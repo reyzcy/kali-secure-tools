@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Gesture Control</string>
+    <string name="status_requesting_permission">Kamera izni isteniyor…</string>
+    <string name="status_permission_denied">Kamera izni verilmeden bu araç çalışamaz.</string>
+    <string name="status_downloading_model">El algılama modeli indiriliyor…</string>
+    <string name="status_download_failed">Model indirilemedi. Tekrar denemek için dokunun.</string>
+    <string name="status_ready">Hazır — elini kameraya göster.</string>
+    <string name="status_camera_error">Kamera başlatılamadı: %1$s</string>
+    <string name="hint_text">Tek el: işaret parmağını başparmağa yaklaştırıp (pinch) sürükle.\nİki el: uzaklaştırıp yaklaştırarak yakınlaştır/uzaklaştır.</string>
+    <string name="action_retry">Tekrar Dene</string>
+</resources>
