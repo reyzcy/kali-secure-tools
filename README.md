@@ -7,6 +7,7 @@ This repository provides tools and workflows aimed at enhancing security operati
 - Security policy
 - Code of conduct
 - CI/CD workflows
+- [`tools/gesture_control.py`](tools/gesture_control.py) - touchless, webcam-driven cursor/zoom control (see [tools/README.md](tools/README.md))
 
 ---
 
