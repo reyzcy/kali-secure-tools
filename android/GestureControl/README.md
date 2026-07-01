@@ -32,7 +32,19 @@ tutmanız için), ama uygulamanın kendisi dokunmatik girdiyi kullanmaz.
   çalıştırmada Google'ın resmi MediaPipe model deposundan indirip
   `filesDir` içine önbelleğe alır — model APK/repo içine gömülü değildir.
 
-## Derleme ve çalıştırma
+## Hazır APK (Android Studio kurmadan)
+
+`.github/workflows/android-build.yml` her `android/GestureControl/**`
+değişikliğinde otomatik olarak debug APK derler. Kurmak için:
+
+1. GitHub'da bu deponun **Actions** sekmesine gidin, en son **Android
+   Build** çalıştırmasını açın.
+2. **Artifacts** bölümünden `gesture-control-debug-apk` dosyasını indirin
+   (bir `.zip` içinde `app-debug.apk` bulunur).
+3. Telefonunuzda "Bilinmeyen kaynaklardan yükleme" iznini açıp APK'yı
+   kurun.
+
+## Android Studio ile derleme ve çalıştırma
 
 1. Bu klasörü (`android/GestureControl`) Android Studio'da açın (Giraffe
    veya daha yeni bir sürüm önerilir). Studio, Gradle wrapper'ı otomatik
