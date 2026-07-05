@@ -56,12 +56,23 @@ değişikliğinde otomatik olarak debug APK derler. Kurmak için:
    algılama modeli indirilir (internet gerekir).
 4. Elinizi ön kameraya gösterip jestleri deneyin.
 
-> Not: Bu depo Kali/güvenlik araçları odaklı bir ortamda hazırlandığı için
-> bu oturumda Android SDK/emülatör bulunmuyordu ve proje gerçek bir cihazda
-> derlenip test edilemedi. Kod, resmi Google/MediaPipe Android
-> örneklerindeki mimariyi izler; Android Studio'da açtığınızda küçük Gradle
-> senkron sorunları çıkarsa (ör. sürüm uyuşmazlığı) AGP/Kotlin sürümlerini
-> Studio'nun önerdiği şekilde güncelleyin.
+> Not: Bu proje geliştirilen ortamda (bu sandbox) Android SDK/emülatör
+> bulunmuyor, bu yüzden yerelde derlenip cihazda çalıştırılamadı. Ancak
+> GitHub Actions üzerinde hem birim testleri hem de `assembleDebug` gerçek
+> bir Android SDK ile başarıyla derlenip geçti (bkz. Actions sekmesi) —
+> yani kod gerçekten derleniyor. Gerçek kamera/el jesti davranışı ise ancak
+> fiziksel bir cihazda test edilebilir.
+
+## Birim testleri
+
+`GestureController` (pan/zoom karar mantığı) MediaPipe'ın kendi tiplerinden
+bağımsız, sade `NormalizedPoint` listeleri üzerinde çalışacak şekilde
+tasarlandı — böylece Android SDK/kamera olmadan, düz JUnit ile test
+edilebiliyor. Testler `app/src/test/.../GestureControllerTest.kt` içinde:
+pinch ile sürükleme, pinch olmadan sürüklememe, iki elle yakınlaştırma/
+uzaklaştırma ve el sayısı değiştiğinde durumun sıfırlanması senaryolarını
+kapsıyor. CI, APK'yı derlemeden önce `./gradlew testDebugUnitTest` ile bu
+testleri çalıştırıyor; testler geçmezse APK üretilmiyor.
 
 ## Yapılandırılabilir parametreler
 

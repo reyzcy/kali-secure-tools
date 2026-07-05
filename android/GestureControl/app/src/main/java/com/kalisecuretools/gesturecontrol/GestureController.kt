@@ -1,7 +1,5 @@
 package com.kalisecuretools.gesturecontrol
 
-import com.google.mediapipe.tasks.components.containers.NormalizedLandmark
-import com.google.mediapipe.tasks.vision.handlandmarker.HandLandmarkerResult
 import kotlin.math.abs
 import kotlin.math.hypot
 
@@ -10,17 +8,20 @@ import kotlin.math.hypot
  * tools/gesture_control.py logic:
  *  - one hand: index fingertip drags the view while pinched (thumb+index touching)
  *  - two hands: the two index fingertips spreading apart/together zooms in/out
+ *
+ * Deliberately takes plain [NormalizedPoint] lists rather than MediaPipe's own
+ * result type, so this class is unit-testable without the MediaPipe runtime.
  */
 class GestureController(
     private val onPan: (dxFraction: Float, dyFraction: Float) -> Unit,
     private val onZoom: (factor: Float) -> Unit,
 ) {
-    private var smoothedIndex: Point? = null
-    private var lastPanPoint: Point? = null
+    private var smoothedIndex: NormalizedPoint? = null
+    private var lastPanPoint: NormalizedPoint? = null
     private var zoomBaselineDist: Float? = null
 
-    fun process(result: HandLandmarkerResult) {
-        val hands = result.landmarks()
+    /** [hands] is one list of 21 landmarks per detected hand (MediaPipe HandLandmarker order). */
+    fun process(hands: List<List<NormalizedPoint>>) {
         when (hands.size) {
             1 -> {
                 zoomBaselineDist = null
@@ -39,9 +40,9 @@ class GestureController(
         }
     }
 
-    private fun processSingleHand(landmarks: List<NormalizedLandmark>) {
-        val indexTip = Point(landmarks[INDEX_TIP].x(), landmarks[INDEX_TIP].y())
-        val thumbTip = Point(landmarks[THUMB_TIP].x(), landmarks[THUMB_TIP].y())
+    private fun processSingleHand(landmarks: List<NormalizedPoint>) {
+        val indexTip = landmarks[INDEX_TIP]
+        val thumbTip = landmarks[THUMB_TIP]
 
         val smoothed = smooth(indexTip)
         val isPinched = distance(indexTip, thumbTip) < PINCH_THRESHOLD
@@ -56,9 +57,9 @@ class GestureController(
         }
     }
 
-    private fun processTwoHands(handA: List<NormalizedLandmark>, handB: List<NormalizedLandmark>) {
-        val tipA = Point(handA[INDEX_TIP].x(), handA[INDEX_TIP].y())
-        val tipB = Point(handB[INDEX_TIP].x(), handB[INDEX_TIP].y())
+    private fun processTwoHands(handA: List<NormalizedPoint>, handB: List<NormalizedPoint>) {
+        val tipA = handA[INDEX_TIP]
+        val tipB = handB[INDEX_TIP]
         val spread = distance(tipA, tipB)
 
         val baseline = zoomBaselineDist
@@ -75,12 +76,12 @@ class GestureController(
         }
     }
 
-    private fun smooth(point: Point): Point {
+    private fun smooth(point: NormalizedPoint): NormalizedPoint {
         val prev = smoothedIndex
         val next = if (prev == null) {
             point
         } else {
-            Point(
+            NormalizedPoint(
                 prev.x + SMOOTHING_ALPHA * (point.x - prev.x),
                 prev.y + SMOOTHING_ALPHA * (point.y - prev.y),
             )
@@ -89,17 +90,16 @@ class GestureController(
         return next
     }
 
-    private fun distance(a: Point, b: Point) = hypot((a.x - b.x).toDouble(), (a.y - b.y).toDouble()).toFloat()
-
-    private data class Point(val x: Float, val y: Float)
+    private fun distance(a: NormalizedPoint, b: NormalizedPoint) =
+        hypot((a.x - b.x).toDouble(), (a.y - b.y).toDouble()).toFloat()
 
     companion object {
-        private const val INDEX_TIP = 8
-        private const val THUMB_TIP = 4
+        const val INDEX_TIP = 8
+        const val THUMB_TIP = 4
 
-        private const val SMOOTHING_ALPHA = 0.5f
-        private const val PINCH_THRESHOLD = 0.06f
-        private const val ZOOM_DELTA_THRESHOLD = 0.015f
-        private const val ZOOM_SENSITIVITY = 4f
+        const val SMOOTHING_ALPHA = 0.5f
+        const val PINCH_THRESHOLD = 0.06f
+        const val ZOOM_DELTA_THRESHOLD = 0.015f
+        const val ZOOM_SENSITIVITY = 4f
     }
 }

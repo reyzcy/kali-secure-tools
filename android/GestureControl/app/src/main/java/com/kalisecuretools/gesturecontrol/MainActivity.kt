@@ -122,7 +122,8 @@ class MainActivity : AppCompatActivity(), HandLandmarkerHelper.LandmarkerListene
     }
 
     override fun onResults(result: HandLandmarkerResult) {
-        runOnUiThread { gestureController?.process(result) }
+        val hands = result.landmarks().map { hand -> hand.map { NormalizedPoint(it.x(), it.y()) } }
+        runOnUiThread { gestureController?.process(hands) }
     }
 
     override fun onError(message: String) {
