@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+
+# Android / Gradle build outputs
+android/**/build/
+android/**/.gradle/
+android/**/.idea/
+android/**/local.properties
+android/**/*.iml
+android/**/.cxx/
+android/**/captures/
